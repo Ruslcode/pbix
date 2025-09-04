@@ -1,0 +1,241 @@
+table Liqudity_all
+	lineageTag: ac81819d-9834-4c62-9d80-76647a83cf51
+
+	measure Date_Report = MAX('Liqudity_all'[Date])
+		lineageTag: 8c5c59ba-dcd0-4bb2-b35f-4394534942bd
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Total USD Amount_td' =
+			
+			var l_dat =
+			CALCULATE(MAX('Liqudity_all'[Date]),ALL('Liqudity_all'))
+			return
+			CALCULATE(SUM('Liqudity_all'[USD Amount]),'Liqudity_all'[filtr_today]="filtr")
+		formatString: #,0
+		lineageTag: ba17db7c-3872-4dcf-8abe-8ab4485e642a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total USD Amount_ysrtd' = ```
+			
+			var max_dat = CALCULATE(MAX('Liqudity_all'[Date]),ALL('Liqudity_all'))
+			var pred_dat = CALCULATE(
+			    MAX('Liqudity_all'[Date]),Liqudity_all[Date]<max_dat)
+			return 
+			
+			CALCULATE(SUM('Liqudity_all'[USD Amount]),'Liqudity_all'[filtr_yst]="filtr")
+			```
+		formatString: #,0
+		lineageTag: c511cc85-7060-47ab-a257-2f757e762b3f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Count Bank' =
+			
+			var dat_t = MAX('Liqudity_all'[Date])
+			return
+			CALCULATE(DISTINCTCOUNT(Liqudity_all[Bank]),'Liqudity_all'[Date]=dat_t)
+		formatString: 0
+		lineageTag: 73beb835-2823-4b6f-9f1d-6b30c3c38f2b
+
+	measure 'Count Company' =
+			
+			var dat_t = MAX('Liqudity_all'[Date])
+			return
+			CALCULATE(DISTINCTCOUNT(Liqudity_all[Company]),'Liqudity_all'[Date]=dat_t)
+		formatString: 0
+		lineageTag: 1f662941-38d7-451b-bdd5-902de9f4ddec
+
+	measure 'Count Project' =
+			
+			
+			var dat_t = MAX('Liqudity_all'[Date])
+			return
+			CALCULATE(DISTINCTCOUNT(Liqudity_all[Project]),'Liqudity_all'[Date]=dat_t)
+		formatString: 0
+		lineageTag: 6909ea19-8c19-4cd0-aa94-24add2421428
+
+	measure pred_d = ```
+			
+			var max_dat = MAX('Liqudity_all'[Date])
+			var pred_dat = CALCULATE(
+			    MAX('Liqudity_all'[Date]),FILTER('Liqudity_all','Liqudity_all'[Date]<max_dat))
+			return
+			pred_dat 
+			```
+		formatString: General Date
+		lineageTag: 1358e4b7-8f92-4b65-a955-fa89c1299d9e
+
+	measure chek =
+			var l_dat =
+			MAX('Liqudity_all'[Date])
+			return l_dat
+		formatString: General Date
+		lineageTag: 43d204dc-749c-49e2-b740-a96b3eb806cb
+
+	measure chek_1 =
+			
+			var l_dat =
+			MAX('Liqudity_all'[Date])
+			var f_tab = FILTER('Liqudity_all','Liqudity_all'[Date]>=l_dat)
+			return
+			CALCULATE(COUNT('Liqudity_all'[USD Amount]),f_tab)
+		lineageTag: 9a84bb5f-75ab-41ac-b9e3-c3bf3b0c1842
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total USD Amount_td_1' =
+			var l_dat =
+			CALCULATE(MAX('Liqudity_all'[Date]),ALL('Liqudity_all'))
+			return
+			CALCULATE(SUM('Liqudity_all'[USD Amount]),'Liqudity_all'[Date]=l_dat)
+		lineageTag: 40b6c437-c20d-40e8-91c5-d304a7e26500
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total USD Amount_ysrtd_1' = ```
+			
+			var max_dat = CALCULATE(MAX('Liqudity_all'[Date]),ALL('Liqudity_all'))
+			var pred_dat = CALCULATE(
+			    MAX('Liqudity_all'[Date]),Liqudity_all[Date]<max_dat)
+			return 
+			
+			CALCULATE(SUM('Liqudity_all'[USD Amount]),'Liqudity_all'[Date]=pred_dat )
+			```
+		lineageTag: d4f60aa9-45a9-4bbc-ae98-a6bbc36a55b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company
+		dataType: string
+		lineageTag: 814d0527-f5c6-46ad-8ff0-390f1ac31258
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bank
+		dataType: string
+		lineageTag: 2f9108a0-a7ca-4ac8-af55-0bd4a21f6e1e
+		summarizeBy: none
+		sourceColumn: Bank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: 6ae586ec-b6a9-4519-a187-13c7ec356224
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orig Ccy'
+		dataType: string
+		lineageTag: a71e57e0-7aba-492c-9591-1555ac4d5f97
+		summarizeBy: none
+		sourceColumn: Orig Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 1060160f-0f9a-4ffa-9c11-a2424c8dec76
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Варіація
+			isDefault
+			relationship: c4943934-092f-4b1d-ba5f-90e090cd5eb3
+			defaultHierarchy: LocalDateTable_1f4ee995-6ba2-467b-b89b-8aa7be86afc2.'Ієрархія дат'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Orig Ccy Amount'
+		dataType: double
+		lineageTag: 6a3bff1b-30d4-4d6e-a745-c28e3b03eceb
+		summarizeBy: sum
+		sourceColumn: Orig Ccy Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'USD Amount'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8aef531a-6d43-4c8b-a56c-12c00e50407e
+		summarizeBy: sum
+		sourceColumn: USD Amount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 6ad8f851-d7e5-4f09-ad5a-3f2c020c1dd8
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FX exch rate'
+		dataType: double
+		lineageTag: 24385931-57af-41b9-a320-c017b963e433
+		summarizeBy: sum
+		sourceColumn: FX exch rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column filtr_today =
+			
+			
+			var dat = MAX('Liqudity_all'[Date])
+			return
+			IF('Liqudity_all'[Date]=dat,"filtr",BLANK())
+		lineageTag: c2c9201b-2077-418f-84b6-3851792920d8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column filtr_yst = ```
+			
+			
+			var dat = MAX('Liqudity_all'[Date])-1
+			return 
+			IF('Liqudity_all'[Date]=dat,"filtr",BLANK())
+			```
+		lineageTag: 9cdc20ee-acae-4be6-8ffb-44849e837f0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Liqudity_all-cea30130-5ba9-47ed-94c2-3f7d23488609 = m
+		mode: import
+		source =
+				let
+				    Джерело = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\Consolidated_Liquidity.xlsx"), null, true),
+				    Pivot_Table_Sheet = Джерело{[Item="Pivot_Table",Kind="Sheet"]}[Data],
+				    #"Заголовки з підвищеним рівнем" = Table.PromoteHeaders(Pivot_Table_Sheet, [PromoteAllScalars=true]),
+				    #"Другие удаленные столбцы" = Table.SelectColumns(#"Заголовки з підвищеним рівнем",{"Company", "Project", "Bank", "Account", "Orig Ccy", "Date", "FX exch rate", "Orig Ccy Amount", "USD Amount", "Parameter"}),
+				    #"Змінений тип" = Table.TransformColumnTypes(#"Другие удаленные столбцы",{{"Company", type text}, {"Bank", type text}, {"Account", type text}, {"Orig Ccy", type text}, {"Date", type date}, {"FX exch rate", type number}, {"Orig Ccy Amount", type number}, {"USD Amount", type number}, {"Parameter", type text}, {"Project", type text}}),
+				    #"Відфільтровані рядки" = Table.SelectRows(#"Змінений тип", each ([Company] <> null) and ([USD Amount] <> 0)),
+				    #"Видалені інші стовпці" = Table.SelectColumns(#"Відфільтровані рядки",{"USD Amount", "Orig Ccy Amount", "FX exch rate", "Date", "Orig Ccy", "Account", "Bank", "Project", "Company"})
+				in
+				    #"Видалені інші стовпці"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

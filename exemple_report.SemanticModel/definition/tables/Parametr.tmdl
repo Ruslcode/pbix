@@ -1,0 +1,29 @@
+table Parametr
+	lineageTag: 303dccc5-ee92-428e-b257-3ee5ad7c8eeb
+
+	column Parametr
+		dataType: string
+		lineageTag: 605594c4-b4ec-46c7-9ac2-b68ba4b2f4bb
+		summarizeBy: none
+		sourceColumn: Parametr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parametr-7bce7166-ae76-4311-a9f5-546f0cf9c583 = m
+		mode: import
+		source = ```
+				let
+				    Parametr = #table(
+				 {"Parametr"}, 
+				 {
+				  {"All"}, {"External"}, {"Internal"}, {"Technical"}, {"Investment"}} 
+				),
+				    #"Змінений тип" = Table.TransformColumnTypes(Parametr,{{"Parametr", type text}})
+				in
+				    #"Змінений тип"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

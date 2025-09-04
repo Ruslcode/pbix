@@ -1,0 +1,15 @@
+relationship c4943934-092f-4b1d-ba5f-90e090cd5eb3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Liqudity_all.Date
+	toColumn: LocalDateTable_1f4ee995-6ba2-467b-b89b-8aa7be86afc2.Date
+
+relationship cb53e388-6141-4333-8447-907fd3caf894
+	joinOnDateBehavior: datePartOnly
+	fromColumn: total_portfolio.ReportDate
+	toColumn: LocalDateTable_17513cb4-4422-4a7e-b7d3-d2efea3e99ee.Date
+
+relationship 5863ad60-5343-47e7-827a-deb18846230e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Liqudity_all_new.Date
+	toColumn: LocalDateTable_d8f002db-5c26-460f-b991-9e6135487f22.Date
+

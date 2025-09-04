@@ -1,0 +1,196 @@
+table total_portfolio
+	lineageTag: 2ff9c30c-57dd-45f6-8aff-53823d4c5b72
+
+	measure 'Date of the portfolio request' = CALCULATE(DATEVALUE(max(total_portfolio[ReportDate])))
+		formatString: Short Date
+		lineageTag: 361cbb15-baee-4e4c-ac74-cc725ac5f072
+
+	measure cur_date = NOW()
+		formatString: General Date
+		lineageTag: 855950f5-aea7-472f-8220-2cf9d5f41828
+
+	measure 'total principal usd' = CALCULATE(sum(total_portfolio[usd value]))
+		lineageTag: 9c2d3314-bbe8-420b-97fd-1efa7adac87f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'prolong portfolio' = calculate(sum(total_portfolio[usd value]), total_portfolio[StatusOnRequestedDate] in {20,11})
+		formatString: 0
+		lineageTag: ebc3d9b2-2dae-4629-8dfd-e4357f0e28c1
+
+	measure 'workong portfolio' = ```
+			CALCULATE(sum(total_portfolio[usd value]), total_portfolio[PastDueDaysOnRequestedDate] < 1) 
+			```
+		formatString: 0
+		lineageTag: cb8deacc-09f0-4f06-a66c-d3ccc340fa46
+
+	measure overdue_amount = CALCULATE(sum(total_portfolio[usd value]), total_portfolio[PastDueDaysOnRequestedDate] > 0 )
+		formatString: 0
+		lineageTag: 5a5ce84f-35bb-4bb5-81c1-e64309d3c0ae
+
+	measure Restruct_portfolio = ```
+			CALCULATE(sum(total_portfolio[usd value]), total_portfolio[StatusOnRequestedDate] in {21, 12}) 
+			```
+		formatString: 0
+		lineageTag: eadcf697-5d54-4acc-bbdb-a2a8cf5e9eee
+
+	column ReportDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0124c476-9c7f-4bbb-bcdd-617ca230a4bf
+		summarizeBy: none
+		sourceColumn: ReportDate
+
+		variation Variation
+			isDefault
+			relationship: cb53e388-6141-4333-8447-907fd3caf894
+			defaultHierarchy: LocalDateTable_17513cb4-4422-4a7e-b7d3-d2efea3e99ee.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StatusOnRequestedDate
+		dataType: int64
+		formatString: 0
+		lineageTag: fe5027c9-25de-41e9-aab7-0cd82e67f595
+		summarizeBy: sum
+		sourceColumn: StatusOnRequestedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PastDueDaysOnRequestedDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 4117bf2d-5f33-40ab-8411-f0e02215ac2b
+		summarizeBy: sum
+		sourceColumn: PastDueDaysOnRequestedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrincipalOnRequestedDate
+		dataType: double
+		lineageTag: c9f06080-76f9-4456-b643-d01107b41b36
+		summarizeBy: sum
+		sourceColumn: PrincipalOnRequestedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InterestOnRequestedDate
+		dataType: double
+		lineageTag: 2aba3ea2-282e-411f-a0e2-9ce187380220
+		summarizeBy: sum
+		sourceColumn: InterestOnRequestedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OverdueInterestOnRequestedDate
+		dataType: double
+		lineageTag: 3f430625-5b54-49a5-90a7-46a7cf491977
+		summarizeBy: sum
+		sourceColumn: OverdueInterestOnRequestedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Returning
+		dataType: int64
+		formatString: 0
+		lineageTag: 8631c966-2743-4d2b-b4c4-76f957c6fa4b
+		summarizeBy: sum
+		sourceColumn: Returning
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: 15ba9f6a-da23-4e1c-9f60-0c4beb232caf
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 3dbf3e87-60b1-40a6-95dd-4423f147c363
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 333e4639-0454-47ad-859a-b6ad6b1ad9e6
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange_rates.Value'
+		dataType: string
+		lineageTag: cdf42f33-cf1f-4f8b-82e9-1ad973ba674b
+		summarizeBy: none
+		sourceColumn: Exchange_rates.Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'usd value'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6c97a743-c78f-48ce-a4e7-8122ef7bd165
+		summarizeBy: sum
+		sourceColumn: usd value
+
+		annotation SummarizationSetBy = Automatic
+
+	column overdue_portfolio_column = ```
+			
+			IF(
+			    ISBLANK(total_portfolio[PastDueDaysOnRequestedDate]), 
+			    "N/A",  -- Якщо значення порожнє, то заміна на "N/A"
+			    SWITCH(
+			        TRUE(),
+			        total_portfolio[PastDueDaysOnRequestedDate] <= 0, "0",  -- Якщо значення <= 0, то заміна на "0"
+			        total_portfolio[PastDueDaysOnRequestedDate] >= 1 && total_portfolio[PastDueDaysOnRequestedDate] <= 30, "1-30",
+			        total_portfolio[PastDueDaysOnRequestedDate] >= 31 && total_portfolio[PastDueDaysOnRequestedDate] <= 60, "31-60",
+			        total_portfolio[PastDueDaysOnRequestedDate] >= 61 && total_portfolio[PastDueDaysOnRequestedDate] <= 90, "61-90",
+			        total_portfolio[PastDueDaysOnRequestedDate] >= 91, "91+"
+			    )
+			)
+			
+			```
+		lineageTag: 21ec1620-b762-4241-a8e3-a9ef9dd99f68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition total_portfolio = m
+		mode: import
+		queryGroup: portfolio_of_assets
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\1_portfolio.xlsx"), null, true),
+				    MC_potrfolio_Table = Source{[Item="Click_portfolio",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(MC_potrfolio_Table,{{"ReportDate", type datetime}, {"StatusOnRequestedDate", Int64.Type}, {"PastDueDaysOnRequestedDate", Int64.Type}, {"PrincipalOnRequestedDate", type number}, {"InterestOnRequestedDate", type number}, {"OverdueInterestOnRequestedDate", type number}, {"Returning", Int64.Type}, {"project", type text}, {"currency", type text}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type", #"1_portfolio", #"3_portfolio", #"4_portfolio", #"2_portfolio"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Appended Query", each true),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows1", {"currency"}, Exchange_rates, {"Name"}, "Exchange_rates", JoinKind.Inner),
+				    #"Expanded Exchange_rates" = Table.ExpandTableColumn(#"Merged Queries", "Exchange_rates", {"Value"}, {"Exchange_rates.Value"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded Exchange_rates", each true),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "usd_value", each [PrincipalOnRequestedDate] / [Exchange_rates.Value]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"usd_value", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"usd_value", "usd value"}}),
+				    #"Sorted Rows" = Table.Sort(#"Renamed Columns",{{"usd value", Order.Ascending}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Sorted Rows",{{"ReportDate", type date}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+table TypeIndex
+	lineageTag: 4594f206-be7e-429f-9469-de691faedc3b
+
+	column NameOfIndex
+		dataType: string
+		lineageTag: eba73fdc-c75f-438b-86f2-2c190e19b0db
+		summarizeBy: none
+		sourceColumn: NameOfIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 5314a7e5-1891-4f5c-bfbb-2700c8767bd0
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TypeIndex = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCijKz8nPS08syczPU9JRMjJQitWJVgpKLS4pKk0uKS1KBQkaYhE0NFKKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [NameOfIndex = _t, Index = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"NameOfIndex", type text}, {"Index", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

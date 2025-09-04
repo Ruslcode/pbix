@@ -1,0 +1,35 @@
+table Exchange_rates
+	lineageTag: b822d724-c358-485d-8478-30ae14e84bd4
+
+	column Name
+		dataType: string
+		lineageTag: 6cfc89fb-0dcb-4ddc-ae67-dffac651cbad
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: a50a5f32-02fb-4f70-88d3-f4accaaf77ce
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exchange_rates = m
+		mode: import
+		queryGroup: portfolio_of_assets
+		source =
+				let
+				    Source = Json.Document(Web.Contents("https://v6.exchangerate-api.com/v6/11eceab54336f1cd016b1bc4/latest/USD")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    conversion_rates = #"Converted to Table"{0}[conversion_rates],
+				    #"Converted to Table1" = Record.ToTable(conversion_rates)
+				in
+				    #"Converted to Table1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,124 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1412.201732860724,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 405.5,
+            "y": 0
+          },
+          "nodeIndex": "Liqudity_all",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 811,
+            "y": 98
+          },
+          "nodeIndex": "Parametr",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 2370.5196050023137,
+            "y": 429.79954043017557
+          },
+          "nodeIndex": "TypeIndex",
+          "nodeLineageTag": "4594f206-be7e-429f-9469-de691faedc3b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2689.1302969919284,
+            "y": 210.86185614963273
+          },
+          "nodeIndex": "Exchange_rates",
+          "nodeLineageTag": "b822d724-c358-485d-8478-30ae14e84bd4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3001.972540316608,
+            "y": 99.48068202391508
+          },
+          "nodeIndex": "total_portfolio",
+          "nodeLineageTag": "2ff9c30c-57dd-45f6-8aff-53823d4c5b72",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3285.972540316608,
+            "y": 202.89977021508776
+          },
+          "nodeIndex": "Parameter",
+          "nodeLineageTag": "1667f6c0-98f4-43d1-8b4b-17998e4ebb4e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2696.8217381304808,
+            "y": 517.69321023176269
+          },
+          "nodeIndex": "Liqudity_all_new",
+          "nodeLineageTag": "221e0c1c-8491-4d14-874c-042fa8ec69f5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2390.9782215149021,
+            "y": 688.44539112736379
+          },
+          "nodeIndex": "1_portfolio",
+          "nodeLineageTag": "fa8ac62d-edbc-4d9b-a893-fa7f438a42c5",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Усі таблиці",
+      "zoomValue": 86.6784172041448,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Усі таблиці",
+  "defaultDiagram": "Усі таблиці"
+}

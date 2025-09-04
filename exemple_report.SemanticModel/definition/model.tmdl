@@ -1,0 +1,35 @@
+model Model
+	culture: uk-UA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup portfolio_of_assets
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBIDesktopVersion = 2.146.1254.0 (25.08)+791a7518fadc83da883d79322a2658aff57c8db3
+
+annotation PBI_QueryOrder = ["Liqudity_all","Parametr","Exchange_rates","total_portfolio","1_portfolio","3_portfolio","4_portfolio","TypeIndex","2_portfolio","Liqudity_all_new"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Liqudity_all
+ref table DateTableTemplate_7702e2c7-d607-4884-9cfa-c2c627d73768
+ref table LocalDateTable_1f4ee995-6ba2-467b-b89b-8aa7be86afc2
+ref table Parametr
+ref table TypeIndex
+ref table Exchange_rates
+ref table total_portfolio
+ref table LocalDateTable_17513cb4-4422-4a7e-b7d3-d2efea3e99ee
+ref table Parameter
+ref table Liqudity_all_new
+ref table LocalDateTable_d8f002db-5c26-460f-b991-9e6135487f22
+
+ref cultureInfo uk-UA
+

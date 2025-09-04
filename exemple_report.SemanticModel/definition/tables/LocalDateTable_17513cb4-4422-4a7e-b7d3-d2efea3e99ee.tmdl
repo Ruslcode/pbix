@@ -1,0 +1,111 @@
+table LocalDateTable_17513cb4-4422-4a7e-b7d3-d2efea3e99ee
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 7ed62b93-5588-441e-8d6d-d1d02044dd95
+
+	column Date
+		dataType: dateTime
+		isHidden
+		lineageTag: a051be29-f4e2-4e4a-83fb-d97a024f0dd4
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Рік = YEAR([Date])
+		dataType: int64
+		isHidden
+		lineageTag: 70d6c3b4-1a1a-4d64-b598-1a03eaf239c8
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column Номер_місяця = MONTH([Date])
+		dataType: int64
+		isHidden
+		lineageTag: faa05dbb-b49e-4d4c-bf54-21a9e0ec2f41
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Місяць = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: a65cf88b-f832-45c8-9045-6ce1966b011b
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: Номер_місяця
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column Номер_кварталу = INT(([Номер_місяця] + 2) / 3)
+		dataType: int64
+		isHidden
+		lineageTag: b323713f-3187-4771-8da3-62f3951cf106
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Квартал = "Кв. " & [Номер_кварталу]
+		dataType: string
+		isHidden
+		lineageTag: 25dc5f93-b761-4fa1-a132-2160ef4c809c
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: Номер_кварталу
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column День = DAY([Date])
+		dataType: int64
+		isHidden
+		lineageTag: a12ebab0-2fa9-4617-b652-833078d00311
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Ієрархія дат'
+		lineageTag: 9d1a0501-0f0d-4072-ab99-b2e5dbac0789
+
+		level Рік
+			lineageTag: 54b5a62c-e8ef-47e7-8bc3-57296e9fd69d
+			column: Рік
+
+		level Квартал
+			lineageTag: 431a02b0-8ade-4a43-98d1-57d0769514fc
+			column: Квартал
+
+		level Місяць
+			lineageTag: 590711c2-69a4-48f0-a660-f0686743ed2a
+			column: Місяць
+
+		level День
+			lineageTag: 515ad1f8-5521-4605-8cc8-5a3dd73731a2
+			column: День
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_17513cb4-4422-4a7e-b7d3-d2efea3e99ee = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('total_portfolio'[ReportDate])), 1, 1), Date(Year(MAX('total_portfolio'[ReportDate])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

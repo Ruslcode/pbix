@@ -1,0 +1,57 @@
+expression 3_portfolio =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\3_portfolio.xlsx"), null, true),
+		    LK_portfolio_Table = Source{[Item="MC_potrfolio",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(LK_portfolio_Table,{{"ReportDate", type datetime}, {"PastDueDaysOnRequestedDate", Int64.Type}, {"StatusOnRequestedDate", Int64.Type}, {"PrincipalOnRequestedDate", type number}, {"InterestOnRequestedDate", type number}, {"OverdueInterestOnRequestedDate", type number}, {"Returning", Int64.Type}, {"project", type text}, {"currency", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 74741de0-f265-4d62-b6be-272c355731f9
+	queryGroup: portfolio_of_assets
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+
+expression 4_portfolio =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\4_portfolio.xlsx"), null, true),
+		    Monto_portfolio_Table = Source{[Item="Monto_portfolio",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Monto_portfolio_Table,{{"ReportDate", type datetime}, {"PrincipalOnRequestedDate", type number}, {"InterestOnRequestedDate", type number}, {"OverdueInterestOnRequestedDate", Int64.Type}, {"StatusOnRequestedDate", Int64.Type}, {"PastDueDaysOnRequestedDate", Int64.Type}, {"Returning", Int64.Type}, {"project", type text}, {"currency", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 88e6da41-607b-41cd-a0ae-4e37a8114234
+	queryGroup: portfolio_of_assets
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+
+expression 2_portfolio =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\5_portfolio.xlsx"), null, true),
+		    MX_Sheet = Source{[Item="MX",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(MX_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReportDate", type datetime}, {"PastDueDaysOnRequestedDate", Int64.Type}, {"StatusOnRequestedDate", Int64.Type}, {"PrincipalOnRequestedDate", Int64.Type}, {"InterestOnRequestedDate", type number}, {"OverdueInterestOnRequestedDate", type number}, {"Returning", Int64.Type}, {"project", type text}, {"currency", type text}, {"company", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 59bb339c-84d9-40b4-aee1-89a04a80311d
+	queryGroup: portfolio_of_assets
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 1_portfolio =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\power_bi_portfolio\data_report\2_portfolio.xlsx"), null, true),
+		    Click_portfolio_Table = Source{[Item="LK_portfolio",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Click_portfolio_Table,{{"ReportDate", type datetime}, {"PrincipalOnRequestedDate", type number}, {"InterestOnRequestedDate", type number}, {"OverdueInterestOnRequestedDate", type number}, {"StatusOnRequestedDate", Int64.Type}, {"PastDueDaysOnRequestedDate", Int64.Type}, {"Returning", Int64.Type}, {"project", type text}, {"currency", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 1678f7cd-0c45-4779-82ac-6bf3a6f3e1a4
+	queryGroup: portfolio_of_assets
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+
